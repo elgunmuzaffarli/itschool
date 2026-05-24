@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OracleSQL — Курс с нуля до уверенного уровня</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⬡</span><span>OracleSQL</span>
+    </a>
+    <div class="nav-links">
+      <a href="pages/course.html">Курс</a>
+      <a href="pages/profile.html">Профиль</a>
+      <button class="theme-toggle" id="themeToggle"><span class="sun">☀</span><span class="moon">☽</span></button>
+      <a href="pages/login.html" class="btn-nav" id="authBtn">Войти</a>
+    </div>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="pages/course.html">Курс</a>
+    <a href="pages/profile.html">Профиль</a>
+    <a href="pages/login.html" id="authBtnMobile">Войти</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Бесплатный курс · База данных · Сертификат
+    </div>
+    <h1 class="hero-title">
+      Освойте <em>SQL Oracle</em><br/>с нуля до уверенного уровня
+    </h1>
+    <p class="hero-sub">
+      Структурированный курс с теорией, примерами кода и квизами.<br/>
+      Прогресс сохраняется. Сертификат по итогам.
+    </p>
+    <div class="hero-actions">
+      <a href="pages/course.html" class="btn-primary">
+        Начать обучение <span class="btn-arrow">→</span>
+      </a>
+      <a href="#modules" class="btn-ghost">Программа курса</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="topicCount">—</span><span class="stat-label">модулей</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">300+</span><span class="stat-label">вопросов</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">0₽</span><span class="stat-label">навсегда</span></div>
+    </div>
+  </div>
+  <div class="hero-code">
+    <div class="code-window">
+      <div class="code-bar">
+        <span class="cb cb-r"></span><span class="cb cb-y"></span><span class="cb cb-g"></span>
+        <span class="code-title">query.sql</span>
+      </div>
+      <pre class="code-body"><span class="ck">SELECT</span> e.first_name,
+       d.department_name,
+       <span class="cf">AVG</span>(e.salary) <span class="ck">OVER</span>(
+         <span class="ck">PARTITION BY</span> d.department_id
+       ) <span class="ck">AS</span> avg_dept_sal
+<span class="ck">FROM</span>   employees e
+<span class="ck">JOIN</span>   departments d
+  <span class="ck">ON</span>   e.department_id = d.department_id
+<span class="ck">WHERE</span>  e.salary > <span class="cn">5000</span>
+<span class="ck">ORDER BY</span> avg_dept_sal <span class="ck">DESC</span>;</pre>
+    </div>
+  </div>
+</section>
+
+<section class="modules" id="modules">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Программа курса</span>
+      <h2>Модули курса</h2>
+    </div>
+    <div class="modules-grid" id="modulesGrid">
+      <!-- Загружается из Supabase -->
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">Загрузка модулей...</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <h3>Квиз после каждой темы</h3>
+        <p>Вопросы с объяснениями к каждому ответу. Сразу видите где пробелы.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>Прогресс на всех устройствах</h3>
+        <p>Зарегистрируйтесь и ваш прогресс сохраняется в облаке — телефон, планшет, ПК.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏆</div>
+        <h3>Сертификат по итогам</h3>
+        <p>Пройдите все модули и получите сертификат об окончании курса.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌙</div>
+        <h3>Тёмная и светлая тема</h3>
+        <p>Учитесь в любое время суток — интерфейс адаптируется под вас.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Готовы начать?</h2>
+      <p>Бесплатно. Без ограничений. Сертификат в конце.</p>
+      <a href="pages/course.html" class="btn-primary">Открыть курс →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="nav-logo"><span class="logo-icon">⬡</span> OracleSQL</span>
+      <span style="color:var(--text-muted);font-size:13px">Бесплатный образовательный курс</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+document.getElementById('menuBtn')?.addEventListener('click', () => {
+  document.getElementById('navMobile').classList.toggle('open');
+});
+
+// Проверяем авторизацию
+onReady(async () => {
+  const user = await Auth.getUser();
+  if (user) {
+    document.getElementById('authBtn').textContent = 'Профиль';
+    document.getElementById('authBtn').href = 'pages/profile.html';
+    document.getElementById('authBtnMobile').textContent = 'Профиль';
+    document.getElementById('authBtnMobile').href = 'pages/profile.html';
+  }
+
+  // Загружаем темы
+  const topics = await DB.getTopics();
+  document.getElementById('topicCount').textContent = topics.length || '—';
+
+  const grid = document.getElementById('modulesGrid');
+  if (topics.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">
+      Модули ещё не добавлены. <a href="admin/" style="color:var(--accent)">Добавить через админку →</a>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = topics.map((t, i) => `
+    <a href="pages/course.html" class="module-card" style="--i:${i}">
+      <div class="mc-num">0${i+1}</div>
+      <div class="mc-icon" style="color:${t.color||'var(--accent)'}">${t.icon || '📚'}</div>
+      <h3>${t.title}</h3>
+      <p>${(t.description||'').substring(0,80)}${t.description?.length>80?'...':''}</p>
+    </a>`).join('');
+});
+</script>
+</body>
+</html>
